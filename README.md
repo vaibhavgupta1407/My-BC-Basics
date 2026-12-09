@@ -1,2 +1,25 @@
 # My-BC-Basics
-Basics Business central codes
+
+`DemoBC` is a Microsoft Dynamics 365 Business Central AL extension that demonstrates record filtering with `SetRange` and `SetFilter` on the **Customer List** page.
+
+## What the extension does
+
+- Displays `App published: Hello world` when you open the **Customer List**.
+- Adds **Show Customer Filter Examples** to the page's processing actions. The action counts customers whose **Country/Region Code** is `US` or `CA` and whose **Balance (LCY)** is greater than zero. It displays the count in a message.
+
+The action starts with `SetRange` to select country code `US` and customer numbers from `10000` through `20000`, inclusive. It uses `SetFilter` to require a positive balance and replace the original country filter with `US|CA`. Finally, `SetRange("No.")` clears the customer number filter before `Count()` runs. These filters apply to the action's customer record variable, so the visible list stays as it was.
+
+## Run locally
+
+1. Install Visual Studio Code and the **AL Language** extension. Use a Business Central 26 on-premises development instance. The project targets application version `26.0.0.0` and AL runtime `15.0`.
+2. Open `DemoBC` as the AL project folder. Copy the repository's `.vscode/launch.json` into `DemoBC/.vscode/launch.json` if you need a launch configuration there.
+3. Set `server`, `serverInstance`, and `tenant` for your instance. The provided configuration uses `http://bcserver`, instance `BC260`, tenant `default`, and Windows authentication.
+4. Run **AL: Download Symbols** from the Command Palette, then press **F5** to publish and debug. The launch configuration opens the **Customer List** (page `22`). Dismiss the greeting and run **Show Customer Filter Examples** to see the count for your tenant's customer data.
+
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| [DemoBC/HelloWorld.al](DemoBC/HelloWorld.al) | Defines the Customer List page extension (`50100`) and its filter example. |
+| [DemoBC/app.json](DemoBC/app.json) | Declares the extension metadata, target application and runtime, and object ID range `50100`–`50149`. |
+| [.vscode/launch.json](.vscode/launch.json) | Provides the on-premises launch configuration. |
