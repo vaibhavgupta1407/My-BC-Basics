@@ -42,3 +42,7 @@ See [DemoBC/FlowFields](DemoBC/FlowFields/README.md) for a practical AL example 
 - [FlowFields README](DemoBC/FlowFields/README.md) — explains the difference, how to run the example and what to test.
 
 The example uses page extension ID `50108` and is read-only. It has **not yet been compiled or tested** in a Business Central sandbox.
+
+## Technical blogs
+
+- [Understanding Event Subscribers in Dynamics 365 Business Central with Practical AL Examples](Blogs/Understanding-Event-Subscribers-in-Business-Central.md) — my first detailed technical article, with examples and links to AL source code.
