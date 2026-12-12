@@ -46,3 +46,13 @@ The example uses page extension ID `50108` and is read-only. It has **not yet be
 ## Technical blogs
 
 - [Understanding Event Subscribers in Dynamics 365 Business Central with Practical AL Examples](Blogs/Understanding-Event-Subscribers-in-Business-Central.md) — my first detailed technical article, with examples and links to AL source code.
+
+## Web version of the technical blog (GitHub Pages)
+
+A responsive, standalone HTML version of the Event Subscribers article is available in [docs/index.html](docs/index.html). It includes a section navigation menu, formatted AL code, copy-code buttons, and source links.
+
+**Site publication setup:** In repository **Settings → Pages**, set **Build and deployment → Source** to **Deploy from a branch**, then select **main** and **/docs** and click **Save**. After GitHub reports a successful deployment, the expected website address is:
+
+https://vaibhavgupta1407.github.io/My-BC-Basics/
+
+The URL is a target address until the Pages deployment is confirmed. GitHub Pages setup is a repository setting and is not enabled merely by adding an HTML file.
