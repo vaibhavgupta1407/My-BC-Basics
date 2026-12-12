@@ -33,3 +33,12 @@ New learning examples are available in [DemoBC/EventSubscribers](DemoBC/EventSub
 - [CustomerProcessSubscriber.al](DemoBC/EventSubscribers/CustomerProcessSubscriber.al) — validates Customer Name when the custom event is raised.
 
 These examples use codeunit IDs `50105`–`50107` and are intended for learning in a sandbox. Read the folder README for call examples and testing guidance. They have **not yet been compiled or tested** against the Business Central environment.
+
+## CalcFields vs. SetAutoCalcFields
+
+See [DemoBC/FlowFields](DemoBC/FlowFields/README.md) for a practical AL example comparing `Customer.CalcFields("Balance (LCY)")` with `Customer.SetAutoCalcFields("Balance (LCY)")`.
+
+- [CalcFieldsVsSetAutoCalcFields.al](DemoBC/FlowFields/CalcFieldsVsSetAutoCalcFields.al) — adds a **Compare CalcFields and SetAutoCalcFields** action to the Customer List and shows customer counts and balance totals using both approaches.
+- [FlowFields README](DemoBC/FlowFields/README.md) — explains the difference, how to run the example and what to test.
+
+The example uses page extension ID `50108` and is read-only. It has **not yet been compiled or tested** in a Business Central sandbox.
