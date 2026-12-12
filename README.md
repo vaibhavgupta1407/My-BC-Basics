@@ -23,3 +23,13 @@ The action starts with `SetRange` to select country code `US` and customer numbe
 | [DemoBC/HelloWorld.al](DemoBC/HelloWorld.al) | Defines the Customer List page extension (`50100`) and its filter example. |
 | [DemoBC/app.json](DemoBC/app.json) | Declares the extension metadata, target application and runtime, and object ID range `50100`–`50149`. |
 | [.vscode/launch.json](.vscode/launch.json) | Provides the on-premises launch configuration. |
+
+## Event subscribers and custom publishers
+
+New learning examples are available in [DemoBC/EventSubscribers](DemoBC/EventSubscribers/README.md):
+
+- [CustomerEventManagement.al](DemoBC/EventSubscribers/CustomerEventManagement.al) — standard Customer table event subscriber, without modifying data.
+- [CustomerProcessMgt.al](DemoBC/EventSubscribers/CustomerProcessMgt.al) — a custom integration event publisher.
+- [CustomerProcessSubscriber.al](DemoBC/EventSubscribers/CustomerProcessSubscriber.al) — validates Customer Name when the custom event is raised.
+
+These examples use codeunit IDs `50105`–`50107` and are intended for learning in a sandbox. Read the folder README for call examples and testing guidance. They have **not yet been compiled or tested** against the Business Central environment.
