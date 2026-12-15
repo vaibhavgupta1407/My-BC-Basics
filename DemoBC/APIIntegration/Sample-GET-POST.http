@@ -1,0 +1,34 @@
+### Business Central Demo API — example requests
+### Set these values locally. NEVER commit real credentials or access tokens.
+@tenantId = YOUR_TENANT_GUID
+@environment = Sandbox
+@companyId = YOUR_COMPANY_GUID
+@accessToken = YOUR_ACCESS_TOKEN
+@baseUrl = https://api.businesscentral.dynamics.com/v2.0/{{tenantId}}/{{environment}}/api/mybcbasics/integration/v1.0/companies({{companyId}})/demoRequests
+
+### 1. GET: List request records
+GET {{baseUrl}}
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### 2. POST: Create a demo record
+POST {{baseUrl}}
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "externalReference": "REQ002",
+  "description": "Created through API",
+  "status": "New"
+}
+
+### 3. GET: Read the record created by POST (replace GUID)
+GET {{baseUrl}}(11111111-2222-3333-4444-555555555555)
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### Expected (not live-tested):
+### GET -> HTTP 200 (when authorized)
+### POST -> HTTP 201 Created (when authorized and valid)
+### Errors can include HTTP 401/403/404 and validation errors.
