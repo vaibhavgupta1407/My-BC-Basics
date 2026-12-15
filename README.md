@@ -56,3 +56,11 @@ A responsive, standalone HTML version of the Event Subscribers article is availa
 https://vaibhavgupta1407.github.io/My-BC-Basics/
 
 The URL is a target address until the Pages deployment is confirmed. GitHub Pages setup is a repository setting and is not enabled merely by adding an HTML file.
+
+## API Integration — Blog 02 (draft)
+
+- [Understanding API Integration in Business Central — draft article](Blogs/Understanding-API-Integration-in-Business-Central.md)
+- [Custom API AL code and test guide](DemoBC/APIIntegration/README.md)
+- [Example GET / POST HTTP requests](DemoBC/APIIntegration/Sample-GET-POST.http)
+
+The demonstration uses a custom table (50120), API page (50121), and permission set (50122). **Only GitHub source files and test templates are complete; compilation, sandbox deployment and live API calls are not yet verified.** The article is not yet published to GitHub Pages.
