@@ -4,36 +4,19 @@ A normal record writes to the database when inserted. A temporary record stores 
 
 ## Practical AL example
 
-Add the following procedure to a codeunit in the DemoBC project and call it from a sandbox action. It copies up to five existing customers into a temporary buffer, changes a name in the buffer and verifies that the database record is unchanged.
+[TemporaryVsNormalTable.al](TemporaryVsNormalTable.al) adds **Compare Temporary and Normal Tables** to the Customer List.
+
+Both variables use the Customer table definition. The `temporary` keyword gives the second variable its own in-memory rows.
 
 ```al
-procedure CompareNormalAndTemporaryRecords()
-var
-    Customer: Record Customer;
-    TempCustomer: Record Customer temporary;
-    OriginalName: Text[100];
-begin
-    if Customer.FindSet() then
-        repeat
-            TempCustomer := Customer;
-            TempCustomer.Insert(false);
-        until (Customer.Next() = 0) or (TempCustomer.Count() >= 5);
-
-    if not TempCustomer.FindFirst() then begin
-        Message('No customers found.');
-        exit;
-    end;
-
-    OriginalName := TempCustomer.Name;
-    TempCustomer.Name := CopyStr('Temporary demo name', 1, MaxStrLen(TempCustomer.Name));
-    TempCustomer.Modify(false);
-
-    Customer.Get(TempCustomer."No.");
-    Message('Temporary name: %1\\Database name: %2', TempCustomer.Name, Customer.Name);
-    if Customer.Name <> OriginalName then
-        Error('The database name changed during the demo.');
-end;
+Customer: Record Customer;
+TempCustomer: Record Customer temporary;
 ```
+
+1. `Customer.Get(Rec."No.")` reads the selected customer from the database.
+2. `TempCustomer := Customer` copies the field values. `TempCustomer.Insert(false)` stores the copy in memory.
+3. `TempCustomer.Modify(false)` saves a new name in memory. The `false` argument skips the table trigger. The `temporary` keyword determines where the row is stored.
+4. Calling `Get` on each variable with the same customer number shows the two names. The temporary rows disappear when the action ends.
 
 The normal Customer record is read-only in this example. Calling `Customer.Modify()` instead would write to the database; the example deliberately avoids that operation. Temporary records are not a security boundary: triggers and called procedures can still modify physical tables.
 
@@ -49,6 +32,6 @@ Report buffers, previews, intermediate calculations and data transformation. Avo
 
 ## Testing
 
-Use a sandbox with at least one customer. Run the procedure, compare the two names and confirm that the Customer Card remains unchanged. With no customers, expect the informational message. The example has not been compiled or executed in Business Central.
+Publish DemoBC to a sandbox, open **Customers**, select a customer and run **Compare Temporary and Normal Tables** under **Processing**. Compare the names in the message, then reopen the Customer Card to confirm the saved name is unchanged.
 
 [Microsoft Learn: Temporary tables](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-temporary-tables)
