@@ -3,7 +3,7 @@
 **By Vaibhav Gupta**  
 *Microsoft Certified: Dynamics 365 Business Central Developer Associate (MB-820)*
 
-> **Draft — not yet published to the blog website.** Example files are available in GitHub, but the code has **not** been compiled and the GET/POST calls have **not** been executed against a live Business Central sandbox.
+> **Learning example — testing pending.** Example files are available in GitHub, but the code has **not** been compiled and the GET/POST calls have **not** been executed against a live Business Central sandbox.
 
 ## 1. What is API integration?
 
@@ -153,9 +153,9 @@ The sample repository includes a [demo API permission set](../DemoBC/APIIntegrat
 - Handle pagination, throttling and meaningful error responses.
 - Validate inputs and avoid exposing sensitive fields.
 
-## 10. Next step: collect real testing evidence
+## 10. Test the example in your sandbox
 
-This draft intentionally does **not** include made-up screenshots or API responses. Compile and publish the AL extension, obtain an authorized token, and test both requests in Postman or the VS Code REST Client. Then add screenshots of the actual request and response **with all secrets and sensitive data hidden** before publishing.
+The HTTP status codes above are expected results, not captured responses. Compile and publish the AL extension, obtain an authorized token, and test both requests in Postman or the VS Code REST Client. Then add screenshots of the actual request and response **with all secrets and sensitive data hidden** before using the example in a real integration.
 
 **Keep Learning, Keep Sharing! 🚀**
 
