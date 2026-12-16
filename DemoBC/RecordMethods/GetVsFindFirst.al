@@ -4,7 +4,7 @@ using Microsoft.Sales.Customer;
 
 // Demonstrates record retrieval without modifying customer data.
 // Adjust the object ID if it conflicts with another extension object.
-pageextension 50110 "Customer Record Methods Demo" extends "Customer List"
+pageextension 50111 "Customer Record Methods Demo" extends "Customer List"
 {
     actions
     {
