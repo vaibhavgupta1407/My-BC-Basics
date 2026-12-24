@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A practical guide to AL Event Subscribers, integration events and best practices in Microsoft Dynamics 365 Business Central by Vaibhav Gupta."><meta name="author" content="Vaibhav Gupta"><meta property="og:title" content="Understanding Event Subscribers in Business Central"><meta property="og:description" content="Practical AL examples and best practices for Microsoft Dynamics 365 Business Central developers."><title>Event Subscribers in Business Central AL | Vaibhav Gupta</title>
+<style>
+:root{color-scheme:light;--ink:#19283b;--muted:#5d6d80;--accent:#0a65c8;--line:#e2e8f0;--bg:#f5f8fc;--panel:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.76 system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.top{background:#0b1c34;color:white;padding:14px 25px}.top .inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:17px;font-weight:750;color:#fff}.top a{color:#d6eaff;font-size:14px}.hero{background:linear-gradient(125deg,#102c52,#0f5690);color:#fff;padding:66px 24px 65px}.hero .inner{max-width:980px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:12px;color:#a5d6ff;font-weight:750}.hero h1{font-size:clamp(30px,4.3vw,50px);line-height:1.17;max-width:930px;margin:18px 0}.hero p{max-width:780px;color:#e4edf8;font-size:18px}.author{font-size:14px!important;color:#c8def3!important}.layout{max-width:1130px;margin:38px auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding:0 20px}.toc{align-self:start;position:sticky;top:20px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:22px}.toc strong{display:block;margin-bottom:12px;font-size:14px}.toc a{display:block;color:#516377;font-size:13px;line-height:1.45;padding:7px 0}.article{min-width:0;background:var(--panel);padding:42px clamp(22px,4vw,60px);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #0b28400c}.article h1{display:none}.article h2{line-height:1.28;font-size:25px;margin:45px 0 15px;padding-top:4px;scroll-margin-top:24px}.article h3{font-size:19px;margin:28px 0 12px}.article p{margin:12px 0 18px}.article li{margin:7px 0}.article ul,.article ol{padding-left:25px}.article code:not(pre code){background:#eaf2ff;color:#184c87;padding:2px 6px;border-radius:4px;font-size:.9em}.code-wrap{border:1px solid #2a3d55;border-radius:10px;overflow:hidden;margin:22px 0;background:#101d2c;color:#deebfa}.code-header{background:#1c3046;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;font-size:12px;color:#c7def7}.copy{font:inherit;border:1px solid #6c829e;background:transparent;color:#fff;border-radius:5px;cursor:pointer;padding:4px 9px}.code-wrap pre{overflow:auto;padding:16px;margin:0;font:13px/1.6 Consolas,Monaco,monospace;tab-size:4}.table-scroll{overflow-x:auto}.article table{border-collapse:collapse;width:100%;font-size:14px}.article td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}.article tr:first-child{background:#eaf2ff;font-weight:700}.footer{text-align:center;color:#69798a;padding:20px 15px 45px;font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.action{padding:10px 17px;border:1px solid #a4c9ee;border-radius:8px;background:#fff;color:#0757a6;font-weight:650;font-size:14px}.action.primary{background:#fff;color:#0b3f79;border-color:white}@media(max-width:850px){.layout{display:block;margin:20px auto}.toc{position:static;margin-bottom:18px}.toc a{display:inline-block;margin-right:15px}.article{padding:26px 20px}.hero{padding:40px 20px}.hero p{font-size:16px}}
+</style></head><body>
+<header class="top"><div class="inner" style="flex-wrap:wrap"><a class="brand" href="index.html">My BC Basics</a><nav aria-label="Main navigation" style="display:flex;gap:20px;flex-wrap:wrap"><a href="index.html">Home</a><a href="blogs.html">All Blogs</a><a href="https://github.com/vaibhavgupta1407/My-BC-Basics">GitHub ↗</a></nav></div></header>
+<section class="hero"><div class="inner"><div class="eyebrow">Microsoft Dynamics 365 Business Central · AL development</div><h1>Understanding Event Subscribers in Dynamics 365 Business Central with Practical AL Examples</h1><p>Learn how event publishers and subscribers work, with simple explanations, practical AL code, and useful development tips.</p><p class="author">By Vaibhav Gupta · Microsoft Certified Business Central Developer Associate (MB-820)</p><div class="actions"><a class="action primary" href="#1-what-is-an-event">Read the article ↓</a><a class="action" href="https://github.com/vaibhavgupta1407/My-BC-Basics/tree/main/DemoBC/EventSubscribers">Explore AL examples ↗</a></div></div></section>
+<nav aria-label="Related blogs" style="max-width:1090px;margin:24px auto;padding:0 20px"><div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px"><strong>Explore other technical blogs</strong><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px"><a class="action" href="api-integration.html">Blog 02 · API Integration ↗</a><a class="action" href="database-transactions-locking-error-handling.html">Blog 03 · Database Transactions, Locking and Error Handling ↗</a></div></div></nav><div class="layout"><aside class="toc"><strong>In this article</strong><a href="#1-what-is-an-event">What is an event?</a>
+<a href="#2-types-of-events">Types of events</a>
+<a href="#3-practical-example-standard-table-event-subscriber">Practical example: standard table event subscriber</a>
+<a href="#4-practical-example-create-your-own-integration-event">Practical example: create your own integration event</a>
+<a href="#5-onbefore-vs-onafter">OnBefore vs. OnAfter</a>
+<a href="#6-how-to-find-the-right-event">How to find the right event</a>
+<a href="#7-common-mistakes-and-best-practices">Common mistakes and best practices</a>
+<a href="#8-try-the-examples">Try the examples</a>
+<a href="#conclusion">Conclusion</a></aside><main class="article"><h1 id="understanding-event-subscribers-in-dynamics-365-business-central-with-practical-al-examples">Understanding Event Subscribers in Dynamics 365 Business Central with Practical AL Examples</h1>
+<p><strong>By Vaibhav Gupta</strong> <em>Microsoft Certified: Dynamics 365 Business Central Developer Associate (MB-820)</em></p>
+<p>As a Business Central developer, you often need to add validation or business logic to an existing process. Editing Microsoft's standard application code is not the preferred approach. <strong>Events and event subscribers</strong> allow you to extend behavior from your own AL extension.</p>
+<p>This article explains the basics with practical code you can explore in the <a href="https://github.com/vaibhavgupta1407/My-BC-Basics" target="_blank" rel="noopener noreferrer">My-BC-Basics repository</a>.</p>
+<h2 id="1-what-is-an-event">1. What is an event?</h2>
+<p>An <strong>event</strong> gives other AL code a way to react when a particular point in an application process is reached.</p>
+<p>Think of it this way:</p>
+<ul>
+<li><strong>Publisher:</strong> Announces that an event has happened (or is about to happen).</li>
+<li><strong>Subscriber:</strong> Runs code when that event is raised.</li>
+</ul>
+<p>For example, you can subscribe to the Customer table's <code>OnBeforeInsertEvent</code> to run logic immediately before a customer is inserted.</p>
+<p>The subscriber executes in the context of the publishing process. It does not automatically mean the transaction is committed.</p>
+<h2 id="2-types-of-events">2. Types of events</h2>
+<p>Business Central supports several types of events:</p>
+<div class="table-scroll"><table><tbody><tr><td>Type</td><td>Simple explanation</td></tr>
+<tr><td><strong>Business events</strong></td><td>Represent business activities and provide an event contract intended for subscribers.</td></tr>
+<tr><td><strong>Integration events</strong></td><td>Allow developers to expose extension points in AL code.</td></tr>
+<tr><td><strong>Trigger events</strong></td><td>Provided by the runtime for supported table and page trigger operations.</td></tr>
+</tbody></table></div>
+<p>You may also encounter internal events and other application event patterns. Always check which events are available for your installed version.</p>
+<h2 id="3-practical-example-standard-table-event-subscriber">3. Practical example: standard table event subscriber</h2>
+<p>Let's subscribe to the Customer table's <code>OnBeforeInsertEvent</code>.</p>
+<div class="code-wrap"><div class="code-header"><span>AL code</span><button class="copy" type="button" aria-label="Copy code">Copy code</button></div><pre><code>namespace DefaultPublisher.DemoBC;
+
+using Microsoft.Sales.Customer;
+
+codeunit 50105 &quot;Customer Event Management&quot;
+{
+    [EventSubscriber(ObjectType::Table, Database::Customer,
+        'OnBeforeInsertEvent', '', false, false)]
+    local procedure OnBeforeCustomerInsert(
+        var Rec: Record Customer; RunTrigger: Boolean)
+    begin
+        if Rec.IsTemporary() then
+            exit;
+
+        // Place carefully reviewed validation or other logic here.
+        // This demo intentionally does not change or block customers.
+        if Rec.Name = '' then
+            exit;
+    end;
+}</code></pre></div>
+<h3 id="how-it-works">How it works</h3>
+<ol>
+<li>A process tries to insert a Customer.</li>
+<li>Business Central raises <code>OnBeforeInsertEvent</code>.</li>
+<li>The subscriber is called.</li>
+<li>In this learning example, it does not change the customer or stop the operation.</li>
+</ol>
+<p><strong>Important:</strong> It is tempting to add <code>Rec.TestField(Name)</code> to block unnamed customers, but some valid standard or integration flows insert a record before filling all its fields. Test such a requirement against all customer creation processes before enforcing it globally.</p>
+<p>The <code>RunTrigger</code> parameter tells you whether the calling code requested the table's insert trigger. It is <strong>not</strong> a flag for skipping this subscriber.</p>
+<p><a href="https://github.com/vaibhavgupta1407/My-BC-Basics/blob/main/DemoBC/EventSubscribers/CustomerEventManagement.al" target="_blank" rel="noopener noreferrer">View the complete standard event subscriber</a></p>
+<h2 id="4-practical-example-create-your-own-integration-event">4. Practical example: create your own integration event</h2>
+<p>Suppose you have a custom customer process, and you want other extensions to add a check before it continues.</p>
+<p>First, create an <strong>event publisher</strong>:</p>
+<div class="code-wrap"><div class="code-header"><span>AL code</span><button class="copy" type="button" aria-label="Copy code">Copy code</button></div><pre><code>namespace DefaultPublisher.DemoBC;
+
+using Microsoft.Sales.Customer;
+
+codeunit 50106 &quot;Customer Process Mgt.&quot;
+{
+    procedure ProcessCustomer(var Customer: Record Customer)
+    begin
+        Customer.TestField(&quot;No.&quot;);
+
+        OnBeforeProcessCustomer(Customer);
+
+        // Continue your custom process here.
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessCustomer(
+        var Customer: Record Customer)
+    begin
+    end;
+}</code></pre></div>
+<p>Next, create a <strong>subscriber</strong> for that event:</p>
+<div class="code-wrap"><div class="code-header"><span>AL code</span><button class="copy" type="button" aria-label="Copy code">Copy code</button></div><pre><code>namespace DefaultPublisher.DemoBC;
+
+using Microsoft.Sales.Customer;
+
+codeunit 50107 &quot;Customer Process Subscriber&quot;
+{
+    [EventSubscriber(
+        ObjectType::Codeunit,
+        Codeunit::&quot;Customer Process Mgt.&quot;,
+        'OnBeforeProcessCustomer', '',
+        false, false)]
+    local procedure ValidateCustomerName(
+        var Customer: Record Customer)
+    begin
+        Customer.TestField(Name);
+    end;
+}</code></pre></div>
+<h3 id="what-happens-when-the-process-runs">What happens when the process runs?</h3>
+<ol>
+<li>Your code calls <code>ProcessCustomer(Customer)</code>.</li>
+<li>The publisher checks that the customer number exists.</li>
+<li>It raises <code>OnBeforeProcessCustomer</code>.</li>
+<li>The subscriber checks the Name field.</li>
+<li>If Name is blank, <code>TestField</code> raises an error; otherwise the calling process continues.</li>
+</ol>
+<p><strong>Note:</strong> These two codeunits are only a demonstration. Nothing calls <code>ProcessCustomer</code> automatically, and it does not insert, modify, or post records. You can call the procedure from a separate test codeunit or page action in your sandbox.</p>
+<p><a href="https://github.com/vaibhavgupta1407/My-BC-Basics/blob/main/DemoBC/EventSubscribers/CustomerProcessMgt.al" target="_blank" rel="noopener noreferrer">View publisher AL code</a> · <a href="https://github.com/vaibhavgupta1407/My-BC-Basics/blob/main/DemoBC/EventSubscribers/CustomerProcessSubscriber.al" target="_blank" rel="noopener noreferrer">View subscriber AL code</a></p>
+<h2 id="5-onbefore-vs-onafter">5. OnBefore vs. OnAfter</h2>
+<p>The exact meaning depends on where the publisher raises the event.</p>
+<ul>
+<li><strong>OnBefore</strong> events are normally used to check or adjust data before the main operation.</li>
+<li><strong>OnAfter</strong> events are normally used to perform follow-up logic after that point in the operation.</li>
+</ul>
+<p>An <code>OnAfter</code> event does <strong>not</strong> guarantee that a database transaction has already committed. Errors in a subscriber may still roll back work in the same transaction.</p>
+<p>Do not rely on the relative order of multiple subscribers to the same event.</p>
+<h2 id="6-how-to-find-the-right-event">6. How to find the right event</h2>
+<p><strong>Option A: Visual Studio Code</strong></p>
+<p>While editing AL, press <strong>Shift + Alt + E</strong> to browse available events and insert a subscriber.</p>
+<p><strong>Option B: Event Recorder</strong></p>
+<p>In VS Code, run the <strong>Open Event Recorder</strong> command, or open Event Recorder in the Business Central client when available. Record the process and review the events raised by your action. You can generate an AL snippet for a suitable event.</p>
+<p>Before implementing your subscriber, inspect the event's parameters and the surrounding publisher code. The event name alone does not tell the whole story.</p>
+<h2 id="7-common-mistakes-and-best-practices">7. Common mistakes and best practices</h2>
+<ul>
+<li><strong>Choose the correct event.</strong> Verify the execution point and business process before coding.</li>
+<li><strong>Avoid unnecessary database calls.</strong> Subscribers may run frequently, so extra lookups can affect performance.</li>
+<li><strong>Avoid unintended recursion.</strong> Calling <code>Modify</code> or <code>Insert</code> from a related table event can raise more events.</li>
+<li><strong>Handle temporary records.</strong> Check <code>IsTemporary()</code> when needed.</li>
+<li><strong>Do not depend on subscriber order.</strong> Execution order is not guaranteed.</li>
+<li><strong>Be careful with <code>COMMIT</code>.</strong> It may break the transaction boundary expected by the standard process.</li>
+<li><strong>Test complete workflows.</strong> Include UI posting, background jobs, integrations, permissions and error scenarios where relevant.</li>
+<li><strong>Use appropriate errors.</strong> A validation that raises <code>Error</code> can prevent the operation; do this only where it is intended.</li>
+</ul>
+<h2 id="8-try-the-examples">8. Try the examples</h2>
+<p>The AL code is available in the public repository:</p>
+<p><strong><a href="https://github.com/vaibhavgupta1407/My-BC-Basics/blob/main/DemoBC/EventSubscribers/README.md" target="_blank" rel="noopener noreferrer">GitHub — Event Subscribers examples</a></strong></p>
+<p>The code targets the repository's <strong>Business Central 26</strong> learning project with object IDs <strong>50105–50107</strong>. The files have been uploaded, but <strong>I have not verified AL compilation or sandbox execution</strong>. Please compile and test them in your own development environment before using them in a real solution.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Event subscribers are a key part of writing maintainable Business Central extensions. They let you respond to standard and custom events without directly editing the original application.</p>
+<p>The biggest lesson is not only <em>how</em> to subscribe to an event, but <em>which event</em> to choose and <em>how its code affects the whole business process</em>.</p>
+<p>Have you faced a situation where choosing the wrong event caused unexpected behavior? Share your experience!</p>
+<p><strong>Keep Learning, Keep Sharing! 🚀</strong></p>
+<h3 id="microsoft-learn-references">Microsoft Learn references</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-events-in-al" target="_blank" rel="noopener noreferrer">Events in AL</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-event-types" target="_blank" rel="noopener noreferrer">Event types</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/attributes/devenv-eventsubscriber-attribute" target="_blank" rel="noopener noreferrer">EventSubscriber attribute</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-subscribing-to-events" target="_blank" rel="noopener noreferrer">Subscribing to events</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-events-discoverability" target="_blank" rel="noopener noreferrer">Finding events with Event Recorder</a></li>
+</ul>
+</main></div>
+<footer class="footer">© 2026 Vaibhav Gupta · My BC Basics · Keep Learning, Keep Sharing!</footer>
+<script>document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{const code=button.closest('.code-wrap').querySelector('code').textContent;try{await navigator.clipboard.writeText(code);button.textContent='Copied!';setTimeout(()=>button.textContent='Copy code',1500)}catch{button.textContent='Select code to copy'}}));</script>
+</body></html>
