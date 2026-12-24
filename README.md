@@ -64,3 +64,12 @@ The URL is a target address until the Pages deployment is confirmed. GitHub Page
 - [Example GET / POST HTTP requests](DemoBC/APIIntegration/Sample-GET-POST.http)
 
 The demonstration uses a custom table (50120), API page (50121), and permission set (50122). **Only GitHub source files and test templates are complete; compilation, sandbox deployment and live API calls are not yet verified.** The web article is committed at [docs/api-integration.html](docs/api-integration.html). [Read on GitHub Pages](https://vaibhavgupta1407.github.io/My-BC-Basics/api-integration.html) after deployment completes.
+
+## Database Transactions, Locking and Error Handling — Blog 03
+
+- [Technical article](Blogs/Understanding-Database-Transactions-Locking-and-Error-Handling.md)
+- [Web version](docs/database-transactions-locking-error-handling.html)
+- [Read on GitHub Pages](https://vaibhavgupta1407.github.io/My-BC-Basics/database-transactions-locking-error-handling.html)
+- [TryFunction example](DemoBC/ErrorHandling/TryFunctionExample.al)
+
+TryFunction testing was reported completed in BC260 on-premises; other transaction and concurrency tests remain unverified.
