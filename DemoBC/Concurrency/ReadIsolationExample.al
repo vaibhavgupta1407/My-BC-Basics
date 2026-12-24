@@ -1,6 +1,6 @@
 // Requires runtime 11.0 or later.
 // Choose an unused object ID in your extension.
-codeunit 50190 "Read Isolation Example"
+codeunit 50191 "Read Isolation Example"
 {
     procedure ReadCustomer(CustomerNo: Code[20]): Text[100]
     var

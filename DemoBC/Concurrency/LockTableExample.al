@@ -1,7 +1,7 @@
 // LockTable() in Business Central AL
 // Educational example: use a sandbox and a dedicated test customer.
 // Adjust the object ID to your extension's available ID range.
-codeunit 50190 "LockTable Example"
+codeunit 60190 "LockTable Example"
 {
     procedure IncreaseCreditLimitWithoutLock(CustomerNo: Code[20]; Amount: Decimal)
     var
